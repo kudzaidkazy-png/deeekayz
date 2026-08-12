@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ains Kazy | Dark Aura Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <style>
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            color-scheme: dark;
+            --bg: #0b0f19;
+            --panel: rgba(30, 41, 59, 0.68);
+            --panel-border: rgba(226, 232, 240, 0.06);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent-gold: #d4af37;
+            --accent-teal: #5eead4;
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at top left, rgba(94, 234, 212, 0.06), transparent 25%),
+                radial-gradient(circle at bottom right, rgba(212, 175, 55, 0.07), transparent 20%),
+                radial-gradient(circle at 20% 15%, rgba(79, 70, 229, 0.05), transparent 18%),
+                linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(11, 15, 25, 1));
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body::-webkit-scrollbar {
+            width: 10px;
+            background: transparent;
+        }
+
+        body::-webkit-scrollbar-thumb {
+            background: rgba(226, 232, 240, 0.18);
+            border-radius: 9999px;
+        }
+
+        body::-webkit-scrollbar-thumb:hover {
+            background: rgba(226, 232, 240, 0.28);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--text);
+        }
+
+        .glass-panel {
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow);
+        }
+
+        .glass-panel-hover:hover {
+            transform: translateY(-6px);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .text-glow {
+            color: var(--text);
+            text-shadow: 0 0 12px rgba(94, 234, 212, 0.12);
+        }
+
+        .button-glow {
+            transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+        }
+
+        .button-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 45px rgba(94, 234, 212, 0.16);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-indicator {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .scroll-indicator span {
+            width: 0.85rem;
+            height: 0.85rem;
+            border-radius: 9999px;
+            background: rgba(94, 234, 212, 0.8);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateY(0); opacity: 0.85; }
+            50% { transform: translateY(10px); opacity: 0.3; }
+        }
+
+        .floating-label {
+            position: relative;
+        }
+
+        .floating-label input,
+        .floating-label textarea {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(226, 232, 240, 0.14);
+            border-radius: 1.5rem;
+            padding: 1.35rem 1.2rem 0.9rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-label label {
+            position: absolute;
+            top: 1.1rem;
+            left: 1.2rem;
+            pointer-events: none;
+            color: var(--muted);
+            font-size: 0.95rem;
+            transition: transform 0.25s ease, color 0.25s ease, font-size 0.25s ease;
+            transform-origin: left center;
+        }
+
+        .floating-label input:focus,
+        .floating-label textarea:focus {
+            border-color: rgba(94, 234, 212, 0.45);
+            box-shadow: 0 0 30px rgba(94, 234, 212, 0.12);
+        }
+
+        .floating-label input:focus + label,
+        .floating-label textarea:focus + label,
+        .floating-label input:not(:placeholder-shown) + label,
+        .floating-label textarea:not(:placeholder-shown) + label {
+            transform: translateY(-1.1rem) scale(0.88);
+            color: var(--accent-teal);
+            font-size: 0.82rem;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            background: radial-gradient(circle, rgba(94,234,212,0.28), transparent 45%);
+            top: -120px;
+            right: -120px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-[var(--text)]">
+    <!-- Floating Navigation -->
+    <header class="sticky top-4 z-40 mx-auto w-full max-w-7xl px-4 md:px-6">
+        <div class="glass-panel flex items-center justify-between gap-4 rounded-3xl border-[var(--panel-border)] bg-[rgba(15,23,42,0.76)] px-5 py-4 shadow-lg backdrop-blur-xl">
+            <a href="#hero" class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.4em] text-[var(--accent-gold)]">Ains Kazy</a>
+            <nav class="hidden items-center gap-8 md:flex">
+                <a class="text-sm text-[var(--muted)] transition hover:text-[var(--text)]" href="#scholar">The Scholar</a>
+                <a class="text-sm text-[var(--muted)] transition hover:text-[var(--text)]" href="#expertise">Expertise</a>
+                <a class="text-sm text-[var(--muted)] transition hover:text-[var(--text)]" href="#portfolio">Portfolio</a>
+                <a class="text-sm text-[var(--muted)] transition hover:text-[var(--text)]" href="#languages">Languages</a>
+                <a class="text-sm text-[var(--muted)] transition hover:text-[var(--text)]" href="#connect">Connect</a>
+            </nav>
+            <button id="mobile-menu-button" aria-expanded="false" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(226,232,240,0.14)] bg-[rgba(15,23,42,0.86)] text-[var(--text)] transition hover:border-[var(--accent-teal)] hover:text-[var(--accent-teal)] md:hidden">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <div id="mobile-menu" class="glass-panel mt-3 hidden rounded-3xl border-[var(--panel-border)] bg-[rgba(15,23,42,0.78)] p-4 shadow-xl backdrop-blur-xl md:hidden">
+            <nav class="grid gap-3">
+                <a class="rounded-2xl px-4 py-3 text-sm text-[var(--text)] transition hover:bg-[rgba(94,234,212,0.08)] hover:text-[var(--accent-teal)]" href="#scholar">The Scholar</a>
+                <a class="rounded-2xl px-4 py-3 text-sm text-[var(--text)] transition hover:bg-[rgba(94,234,212,0.08)] hover:text-[var(--accent-teal)]" href="#expertise">Expertise</a>
+                <a class="rounded-2xl px-4 py-3 text-sm text-[var(--text)] transition hover:bg-[rgba(94,234,212,0.08)] hover:text-[var(--accent-teal)]" href="#portfolio">Portfolio</a>
+                <a class="rounded-2xl px-4 py-3 text-sm text-[var(--text)] transition hover:bg-[rgba(94,234,212,0.08)] hover:text-[var(--accent-teal)]" href="#languages">Languages</a>
+                <a class="rounded-2xl px-4 py-3 text-sm text-[var(--text)] transition hover:bg-[rgba(94,234,212,0.08)] hover:text-[var(--accent-teal)]" href="#connect">Connect</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="px-4 pb-24 pt-10 sm:px-6 lg:px-8">
+        <section id="hero" class="relative overflow-hidden rounded-[40px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.75)] px-6 py-20 shadow-[var(--shadow)] backdrop-blur-xl sm:px-10 lg:px-14">
+            <div class="hero-glow"></div>
+            <div class="max-w-5xl">
+                <p class="mb-6 text-sm uppercase tracking-[0.45em] text-[var(--muted)]">Dark Aura Portfolio</p>
+                <h1 class="text-5xl font-bold leading-tight tracking-[-0.04em] text-[var(--text)] sm:text-6xl lg:text-7xl">Ains Kazy</h1>
+                <p class="mt-6 max-w-3xl text-lg leading-8 text-[var(--muted)] sm:text-xl">Bridging Linguistics, Culture, and Global Strategy.</p>
+                <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <a href="#scholar" class="button-glow inline-flex items-center justify-center rounded-full border border-[rgba(226,232,240,0.16)] bg-[rgba(255,255,255,0.05)] px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--text)] shadow-lg transition hover:border-[var(--accent-teal)] hover:bg-[rgba(94,234,212,0.14)] hover:text-[var(--accent-teal)]">Explore The Scholar</a>
+                    <a href="#connect" class="button-glow inline-flex items-center justify-center rounded-full bg-[var(--accent-teal)] px-7 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#0b0f19] transition hover:bg-[rgba(94,234,212,0.9)]">Reach Out</a>
+                </div>
+                <div class="mt-16 flex items-center justify-center">
+                    <div class="scroll-indicator">
+                        <span></span>
+                        <span>Scroll to Explore</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scholar Section -->
+        <section id="scholar" class="mt-16 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div class="space-y-6">
+                <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">The Scholar</p>
+                <h2 class="text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl">A journey at Tzu Chi University in linguistic architecture and cross-cultural diplomacy.</h2>
+                <p class="max-w-3xl leading-8 text-[var(--muted)]">As a 2nd-Year Foreign Language Scholar & Cross-Cultural Strategist, my work blends linguistic theory, narrative design, and global communication strategy. I focus on shaping thoughtful translation systems, nurturing dialogue across borders, and exploring how language can form bridges between diverse cultural landscapes.</p>
+                <p class="max-w-3xl leading-8 text-[var(--muted)]">My academic path at TCU is grounded in rigorous analysis, creative interpretation, and a commitment to intellectual elegance. Each project is an invitation to translate culture, interpret meaning, and illuminate the possibilities of language in a global context.</p>
+            </div>
+            <div class="glass-panel overflow-hidden rounded-[32px] border border-[var(--panel-border)] shadow-lg">
+                <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=80" alt="Moody library interior with elegant architecture" />
+            </div>
+        </section>
+
+        <!-- Expertise Section -->
+        <section id="expertise" class="mt-20">
+            <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+                <div class="space-y-4">
+                    <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">Core Competencies</p>
+                    <h2 class="text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl">Professional expertise with a cinematic edge.</h2>
+                    <p class="max-w-3xl leading-8 text-[var(--muted)]">Each dimension of my expertise is built to support academic inquiry, cultural strategy, and nuanced narrative design. These are the pillars of my approach.</p>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <article class="glass-panel glass-panel-hover rounded-[28px] border border-[var(--panel-border)] p-7 transition duration-500">
+                        <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[rgba(94,234,212,0.12)] text-[var(--accent-teal)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-2.21 0-4 1.79-4 4m8 0c0-2.21-1.79-4-4-4m4 0V5m0 7h3m-3 0H5" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-[var(--text)]">Intercultural Diplomacy</h3>
+                        <p class="mt-4 text-[var(--muted)] leading-7">Designing thoughtful dialogue structures and strategic cultural exchanges between global communities.</p>
+                    </article>
+                    <article class="glass-panel glass-panel-hover rounded-[28px] border border-[var(--panel-border)] p-7 transition duration-500">
+                        <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[rgba(212,175,55,0.12)] text-[var(--accent-gold)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-[var(--text)]">Advanced Translation Architecture</h3>
+                        <p class="mt-4 text-[var(--muted)] leading-7">Framing translation systems that preserve nuance, context, and cultural integrity.</p>
+                    </article>
+                    <article class="glass-panel glass-panel-hover rounded-[28px] border border-[var(--panel-border)] p-7 transition duration-500">
+                        <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[rgba(94,234,212,0.12)] text-[var(--accent-teal)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 8h10M7 12h7M7 16h4" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-[var(--text)]">Comparative Linguistics</h3>
+                        <p class="mt-4 text-[var(--muted)] leading-7">Analyzing language systems and narrative structures across cultural and historical contexts.</p>
+                    </article>
+                    <article class="glass-panel glass-panel-hover rounded-[28px] border border-[var(--panel-border)] p-7 transition duration-500">
+                        <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-[rgba(212,175,55,0.12)] text-[var(--accent-gold)]">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6h10M10 12h10m-7 6h7M4 6h.01M4 12h.01M4 18h.01" /></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-[var(--text)]">Global Communications Strategy</h3>
+                        <p class="mt-4 text-[var(--muted)] leading-7">Crafting layered narratives for academic, cross-border, and digital audiences.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="mt-20">
+            <div class="space-y-6">
+                <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">Academic Portfolio</p>
+                <h2 class="text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl">Selected case studies with cinematic clarity.</h2>
+                <p class="max-w-3xl leading-8 text-[var(--muted)]">Transformative projects that explore translation systems, sociolinguistic analysis, and cross-border cultural initiatives.</p>
+            </div>
+            <div class="mt-10 grid gap-6 lg:grid-cols-3">
+                <article class="group relative overflow-hidden rounded-[32px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.75)] shadow-[var(--shadow)]">
+                    <img class="h-80 w-full object-cover transition duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=1200&q=80" alt="Dark moody study desk with warm lighting" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[rgba(11,15,25,0.9)] to-[rgba(11,15,25,0.16)] transition duration-500 group-hover:from-[rgba(11,15,25,0.3)]"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6">
+                        <div class="mb-6 max-w-xs text-[var(--text)]">
+                            <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">Cross-Border</p>
+                            <h3 class="mt-4 text-2xl font-semibold">Translation Framework</h3>
+                        </div>
+                        <a class="project-action inline-flex items-center gap-2 rounded-full bg-[rgba(94,234,212,0.18)] px-5 py-3 text-sm font-semibold text-[var(--accent-teal)] opacity-0 transition duration-500 group-hover:opacity-100">View Case Study <span class="material-symbols-outlined">arrow_forward</span></a>
+                    </div>
+                </article>
+                <article class="group relative overflow-hidden rounded-[32px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.75)] shadow-[var(--shadow)]">
+                    <img class="h-80 w-full object-cover transition duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1486486400356-0055563ce61b?auto=format&fit=crop&w=1200&q=80" alt="Book pages and coffee offering a study atmosphere" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[rgba(11,15,25,0.9)] to-[rgba(11,15,25,0.16)] transition duration-500 group-hover:from-[rgba(11,15,25,0.3)]"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6">
+                        <div class="mb-6 max-w-xs text-[var(--text)]">
+                            <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">Sociolinguistics</p>
+                            <h3 class="mt-4 text-2xl font-semibold">Dialect Research</h3>
+                        </div>
+                        <a class="project-action inline-flex items-center gap-2 rounded-full bg-[rgba(212,175,55,0.18)] px-5 py-3 text-sm font-semibold text-[var(--accent-gold)] opacity-0 transition duration-500 group-hover:opacity-100">View Case Study <span class="material-symbols-outlined">arrow_forward</span></a>
+                    </div>
+                </article>
+                <article class="group relative overflow-hidden rounded-[32px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.75)] shadow-[var(--shadow)]">
+                    <img class="h-80 w-full object-cover transition duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?auto=format&fit=crop&w=1200&q=80" alt="Night city skyline with reflective lights" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[rgba(11,15,25,0.9)] to-[rgba(11,15,25,0.16)] transition duration-500 group-hover:from-[rgba(11,15,25,0.3)]"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6">
+                        <div class="mb-6 max-w-xs text-[var(--text)]">
+                            <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">Strategic</p>
+                            <h3 class="mt-4 text-2xl font-semibold">Global Initiative</h3>
+                        </div>
+                        <a class="project-action inline-flex items-center gap-2 rounded-full bg-[rgba(94,234,212,0.18)] px-5 py-3 text-sm font-semibold text-[var(--accent-teal)] opacity-0 transition duration-500 group-hover:opacity-100">View Case Study <span class="material-symbols-outlined">arrow_forward</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section id="languages" class="mt-20 rounded-[40px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.72)] p-8 shadow-[var(--shadow)] backdrop-blur-xl">
+            <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+                <div class="space-y-4">
+                    <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">Languages & Proficiency</p>
+                    <h2 class="text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl">Fluency framed with elegance.</h2>
+                    <p class="max-w-3xl leading-8 text-[var(--muted)]">A nuanced language profile that emphasizes academic fluency, cultural depth, and professional communication capability.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="rounded-[28px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.8)] p-6">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-sm uppercase tracking-[0.3em] text-[var(--muted)]">Native Language</p>
+                                <h3 class="mt-2 text-xl font-semibold text-[var(--text)]">Fluent</h3>
+                            </div>
+                            <span class="text-sm text-[var(--accent-gold)]">Mandarin</span>
+                        </div>
+                        <div class="mt-6 h-3 overflow-hidden rounded-full bg-[rgba(226,232,240,0.12)]">
+                            <div class="h-full w-full rounded-full bg-[var(--accent-gold)]"></div>
+                        </div>
+                    </div>
+                    <div class="rounded-[28px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.8)] p-6">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-sm uppercase tracking-[0.3em] text-[var(--muted)]">Bilingual Proficiency</p>
+                                <h3 class="mt-2 text-xl font-semibold text-[var(--text)]">English</h3>
+                            </div>
+                            <span class="text-sm text-[var(--accent-teal)]">Professional</span>
+                        </div>
+                        <div class="mt-6 h-3 overflow-hidden rounded-full bg-[rgba(226,232,240,0.12)]">
+                            <div class="h-full w-5/6 rounded-full bg-[var(--accent-teal)]"></div>
+                        </div>
+                    </div>
+                    <div class="rounded-[28px] border border-[var(--panel-border)] bg-[rgba(15,23,42,0.8)] p-6">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-sm uppercase tracking-[0.3em] text-[var(--muted)]">Professional Working</p>
+                                <h3 class="mt-2 text-xl font-semibold text-[var(--text)]">Spanish</h3>
+                            </div>
+                            <span class="text-sm text-[var(--muted)]">Advanced</span>
+                        </div>
+                        <div class="mt-6 h-3 overflow-hidden rounded-full bg-[rgba(226,232,240,0.12)]">
+                            <div class="h-full w-3/5 rounded-full bg-[var(--accent-gold)]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect Section -->
+        <section id="connect" class="mt-20">
+            <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+                <div class="space-y-6">
+                    <p class="text-sm uppercase tracking-[0.35em] text-[var(--muted)]">Connect</p>
+                    <h2 class="text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl">A refined channel for meaningful conversation.</h2>
+                    <p class="max-w-3xl leading-8 text-[var(--muted)]">If you'd like to connect on academic collaborations, translation strategy, or cross-cultural initiatives, this is the gateway for professional dialogue.</p>
+                    <div class="space-y-3 text-[var(--muted)]">
+                        <p class="inline-flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-[var(--accent-teal)]">mail</span><a href="mailto:ains.kazy@example.com" class="transition hover:text-[var(--text)]">ains.kazy@example.com</a></p>
+                        <p class="inline-flex items-center gap-3 text-sm font-medium"><span class="material-symbols-outlined text-[var(--accent-gold)]">school</span>TCU Academic Portal</p>
+                    </div>
+                </div>
+                <form class="glass-panel rounded-[32px] p-8 shadow-[var(--shadow)]">
+                    <div class="grid gap-5">
+                        <div class="floating-label">
+                            <input type="text" placeholder=" " id="name" required />
+                            <label for="name">Your Name</label>
+                        </div>
+                        <div class="floating-label">
+                            <input type="email" placeholder=" " id="email" required />
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="floating-label">
+                            <textarea rows="5" placeholder=" " id="message" required></textarea>
+                            <label for="message">Message</label>
+                        </div>
+                        <button type="submit" class="button-glow inline-flex w-full items-center justify-center rounded-full bg-[var(--accent-teal)] px-6 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#0b0f19] transition hover:bg-[rgba(94,234,212,0.9)]">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-20 border-t border-[rgba(226,232,240,0.08)] pt-10 pb-8 text-[var(--muted)]">
+            <div class="flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+                <p>© 2026 Ains Kazy. Crafted at Tzu Chi University.</p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#" class="inline-flex items-center gap-2 text-[var(--muted)] transition hover:text-[var(--accent-teal)]"><span class="material-symbols-outlined">linkedin</span>LinkedIn</a>
+                    <a href="mailto:ains.kazy@example.com" class="inline-flex items-center gap-2 text-[var(--muted)] transition hover:text-[var(--accent-teal)]"><span class="material-symbols-outlined">email</span>Email</a>
+                    <a href="#" class="inline-flex items-center gap-2 text-[var(--muted)] transition hover:text-[var(--accent-gold)]"><span class="material-symbols-outlined">school</span>Academic Portal</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile navigation toggle and smooth reveal animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            navButton.addEventListener('click', () => {
+                const isExpanded = navButton.getAttribute('aria-expanded') === 'true';
+                navButton.setAttribute('aria-expanded', String(!isExpanded));
+                mobileMenu.classList.toggle('hidden');
+                navButton.querySelector('.material-symbols-outlined').textContent = isExpanded ? 'menu' : 'close';
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        navButton.setAttribute('aria-expanded', 'false');
+                        navButton.querySelector('.material-symbols-outlined').textContent = 'menu';
+                    }
+                });
+            });
+
+            const reveals = document.querySelectorAll('.reveal, [data-reveal]');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.18 });
+
+            reveals.forEach((element) => observer.observe(element));
+        });
+    </script>
+</body>
+</html>

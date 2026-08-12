@@ -1,0 +1,86 @@
+:root {
+    color-scheme: dark;
+    --color-background: #131316;
+    --color-on-background: #e4e1e6;
+    --color-surface-variant: #353438;
+    --color-surface-container: #1f1f22;
+    --color-surface-container-high: #2a2a2d;
+    --color-surface-container-lowest: #0e0e11;
+    --color-outline-variant: #47464a;
+    --color-secondary: #4cd7f6;
+    --color-secondary-soft: rgba(76, 215, 246, 0.1);
+    --color-secondary-medium: rgba(76, 215, 246, 0.3);
+    --color-secondary-strong: rgba(76, 215, 246, 0.15);
+    --color-on-surface-variant: #c8c5ca;
+    --color-on-surface: #e4e1e6;
+    --color-tertiary: #c0c1ff;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    background-image:
+        linear-gradient(rgba(53, 52, 56, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(53, 52, 56, 0.2) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--color-on-background);
+}
+
+.cursor-blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.glow-hover:hover {
+    box-shadow: 0 0 15px rgba(76, 215, 246, 0.1);
+    border-color: rgba(76, 215, 246, 0.5);
+}
+
+.ghost-border {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel {
+    background: rgba(24, 24, 27, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-header {
+    background: #09090b;
+    border-bottom: 1px solid #27272a;
+}
+
+.skill-node {
+    transition: all 0.3s ease;
+}
+
+.skill-node:hover {
+    box-shadow: 0 0 15px rgba(76, 215, 246, 0.15);
+    border-color: rgba(76, 215, 246, 0.3);
+}
+
+.terminal-input:focus {
+    outline: none;
+    border-color: #4cd7f6;
+    box-shadow: 0 0 8px rgba(76, 215, 246, 0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id], footer#about {
+    scroll-margin-top: 5rem;
+}
+
+button:focus-visible {
+    outline: 2px solid rgba(76, 215, 246, 0.7);
+    outline-offset: 2px;
+}
